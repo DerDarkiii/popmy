@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- PopPad: inoffizieller Tracker fuer PopTracker-Packs. Enthaelt Lua 5.4 (c) Lua.org, PUC-Rio (MIT), wasmoon (c) 2023 Gabriel Francisco (MIT), JSZip (c) 2009-2016 Stuart Knightley et al. (MIT oder GPLv3). Lizenztexte im Menue unter "Lizenzen & Hinweise". -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -6,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="PopTracker">
+<meta name="apple-mobile-web-app-title" content="PopPad">
 <meta name="theme-color" content="#16140f">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD5klEQVR4Xu3dMY7kRBTHYQ/aGBK0GTdAHAACxDXmgHMNRAAHWO0NNluRwAUg6MRyT8/4X+V61W19Xzpj6ZX1+ueVZuV++vj9dwu85hu3hVssB5aDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pB7kN+SZevf//TdX2HA98ncI5TvOvpwFv2tok3dK3zvOc4xU5F/+a4k3u6LF2TnOMU+1Usx/3c04u2edquGqdgnuGPlesz/Pr5edwtu+WPH182P4qeL9en+PfTz/Wn+Panv3pOkRq7HJt7OmUt1jYrsnM/NqeYshZrmxXZeYoGFY+Vi+mbccgM0zdjWepmGLgcBQ/FTnsm3PM7c42bcOByrN1DNvoDdg/ZuKiZpGg5eESWg5ssB5aDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzkispx/XbpWXomuX679Cw1kwxcjnGvXT7Kngn3/M5c4yYcuBwbPR/Zo/TPUPORfVvZDGNfjP/q91dMeZuxb01oMHw5mr/fZKiGFI97xXizhlNEKh4ro8+Qapun7apxCuapWI5lqTjJTj33tOfaY9VMUvFYWZsY5wNv6DlO8a7q5eCBFD1WeESWg5ssB5aDnHKgHOSUA+UgpxwoB7kP+SVdzvFXiXOc4l11f1uZeEPXOv/8do5T7FT0b447uaed//PoHKfYr2I57ueeXrTN03bVOAXzDH+sXJ/hy2+/jLtlt/zw+5+bH0XPl+tTPL/8V3+Kl+ennlOkxi7H5p5OWYu1zYrs3I/NKaasxdpmRXaeokHFY+Vi+mYcMsP0zViWuhkGLkfBQ7HTngn3/M5c4yYcuBxr95CN/oDdQzYuaiYpWg4ekeXgJsuB5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoB7micly/XXqWnkmu3y49S80kA5dj3GuXj7Jnwj2/M9e4CQcux0bPR/Yo/TPUfGTfVjbD2Bfjv/r9FVPeZuxbExoMX47m7zcZqiHF414x3qzhFJGKx8roM6Ta5mm7apyCeSqWY1kqTrJTzz3tufZYNZNUPFbWJsb5wBt6jlO8q3o5eCBFjxUekeXgJsuB5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcv8Dwv/0tQD6dxYAAAAASUVORK5CYII="><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD5klEQVR4Xu3dMY7kRBTHYQ/aGBK0GTdAHAACxDXmgHMNRAAHWO0NNluRwAUg6MRyT8/4X+V61W19Xzpj6ZX1+ueVZuV++vj9dwu85hu3hVssB5aDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pB7kN+SZevf//TdX2HA98ncI5TvOvpwFv2tok3dK3zvOc4xU5F/+a4k3u6LF2TnOMU+1Usx/3c04u2edquGqdgnuGPlesz/Pr5edwtu+WPH182P4qeL9en+PfTz/Wn+Panv3pOkRq7HJt7OmUt1jYrsnM/NqeYshZrmxXZeYoGFY+Vi+mbccgM0zdjWepmGLgcBQ/FTnsm3PM7c42bcOByrN1DNvoDdg/ZuKiZpGg5eESWg5ssB5aDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzkispx/XbpWXomuX679Cw1kwxcjnGvXT7Kngn3/M5c4yYcuBwbPR/Zo/TPUPORfVvZDGNfjP/q91dMeZuxb01oMHw5mr/fZKiGFI97xXizhlNEKh4ro8+Qapun7apxCuapWI5lqTjJTj33tOfaY9VMUvFYWZsY5wNv6DlO8a7q5eCBFD1WeESWg5ssB5aDnHKgHOSUA+UgpxwoB7kP+SVdzvFXiXOc4l11f1uZeEPXOv/8do5T7FT0b447uaed//PoHKfYr2I57ueeXrTN03bVOAXzDH+sXJ/hy2+/jLtlt/zw+5+bH0XPl+tTPL/8V3+Kl+ennlOkxi7H5p5OWYu1zYrs3I/NKaasxdpmRXaeokHFY+Vi+mYcMsP0zViWuhkGLkfBQ7HTngn3/M5c4yYcuBxr95CN/oDdQzYuaiYpWg4ekeXgJsuB5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoB7micly/XXqWnkmu3y49S80kA5dj3GuXj7Jnwj2/M9e4CQcux0bPR/Yo/TPUfGTfVjbD2Bfjv/r9FVPeZuxbExoMX47m7zcZqiHF414x3qzhFJGKx8roM6Ta5mm7apyCeSqWY1kqTrJTzz3tufZYNZNUPFbWJsb5wBt6jlO8q3o5eCBFjxUekeXgJsuB5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcv8Dwv/0tQD6dxYAAAAASUVORK5CYII=">
-<title>PopTracker</title>
+<title>PopPad</title>
 <style>
 /* VOICE: a game-side tool, quiet chrome so the pack's own art leads
    IDEA: PopTracker's dark desktop window, rebuilt for touch
@@ -32,6 +33,8 @@ button,input,select{font:inherit;color:inherit}
 #title{flex:1;font-weight:650;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
 .tb{height:36px;min-width:40px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
 .tb:active{filter:brightness(1.3)}
+#items-btn.on{border-color:var(--acc);color:var(--acc)}
+#main.noside .sidepanel{display:none!important}
 .tb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #ap-btn .led{width:9px;height:9px;border-radius:50%;background:var(--c)}
 #ap-btn[data-st=on] .led{background:var(--g);box-shadow:0 0 8px var(--g)}
@@ -43,8 +46,9 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <div id="app" hidden>
   <div class="top">
-    <div id="title">PopTracker</div>
+    <div id="title">PopPad</div>
     <button class="tb" id="ap-btn" data-st="off" aria-label="Archipelago verbinden"><span class="led"></span><span id="ap-label">Archipelago</span></button>
+    <button class="tb on" id="items-btn" aria-label="Item-Leiste ein- oder ausblenden"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
     <button class="tb" id="set-btn" aria-label="Pack-Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="tb" id="menu-btn" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -56,7 +60,7 @@ button,input,select{font:inherit;color:inherit}
   .dbox.h{flex-direction:row}.dbox.v{flex-direction:column}
   .docked{flex:none!important}
   .sidepanel{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;max-height:100%}
-  @media (orientation:portrait){.rootbox.h{flex-direction:column}.rootbox>.sidepanel{max-height:46%;width:100%;align-items:center}.rootbox>.sidepanel>*{width:100%}}
+  @media (orientation:portrait){.rootbox.h{flex-direction:column}.rootbox>.sidepanel{max-height:34%;width:100%;align-items:center}.rootbox>.sidepanel>*{width:100%}}
   .arr{display:flex;flex:none}.arr.h{flex-direction:row;align-items:flex-start}.arr.v{flex-direction:column}
   .arr.fill{flex:1 1 auto}
   .group{display:flex;flex-direction:column}
@@ -150,6 +154,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .muted{color:var(--mut);font-size:13px}
 #ap-msg{min-height:20px;font-size:13px;color:var(--mut);margin:4px 0 12px}
 #log-pre{margin:0;padding:12px;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow:auto;max-height:60vh;-webkit-user-select:text;user-select:text;background:#100f0c}
+.lic p,.lic li{font-size:14px;line-height:1.5}.lic h3{font-size:15px;margin:18px 0 6px}.lic ul{padding-left:18px;margin:0}.lic pre{white-space:pre-wrap;font:12px/1.45 ui-monospace,Menlo,monospace;background:#100f0c;padding:12px;border-radius:8px;color:var(--mut);-webkit-user-select:text;user-select:text}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000c;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:50;pointer-events:none}
 </style>
 <div id="scrim" hidden></div>
@@ -180,9 +185,31 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <div class="row"><label class="l" for="variant">Variante</label><select id="variant" style="height:40px;border-radius:9px;background:#16140f;border:1px solid var(--line);padding:0 8px;max-width:60%"></select></div>
     <div class="row"><label class="l" for="hide-cleared">Erledigte Orte ausblenden</label><input type="checkbox" id="hide-cleared"></div>
     <div class="row"><span class="l">Item-Größe <span class="muted" id="item-scale-v">Auto</span></span><input type="range" id="item-scale" min="0" max="1.2" step="0.05" aria-label="Item-Größe"></div>
+    <div class="row"><span class="l">Lizenzen &amp; Hinweise</span><button class="btn" style="flex:none" id="show-lic">Anzeigen</button></div>
     <div class="row"><span class="l">Log</span><button class="btn" style="flex:none" id="show-log">Anzeigen</button></div>
     <div class="row"><button class="btn" id="reset">Tracker zurücksetzen</button></div>
     <p class="muted" style="margin:12px 0 0">Bedienung: Tippen = Linksklick, gedrückt halten = Rechtsklick. Karte mit zwei Fingern zoomen, doppelt tippen zum Einpassen. Ort gedrückt halten hakt alle Checks ab.</p>
+  </div>
+</div>
+
+
+<div class="sheet" id="licenses" hidden>
+  <div class="sh"><h2>Lizenzen &amp; Hinweise</h2><button class="x" data-close aria-label="Schließen">×</button></div>
+  <div class="sb lic">
+    <p><b>PopPad</b> ist ein inoffizieller Tracker, der Packs im PopTracker-Format lädt. Er ist kein Teil von PopTracker und steht in keiner Verbindung zu dessen Entwickler (black-sliver) oder zum Archipelago-Projekt. Er enthält keinen Code aus PopTracker.</p>
+    <p>Packs, ihre Bilder, Karten und Skripte gehören ihren jeweiligen Autorinnen und Autoren und werden nur lokal auf diesem Gerät geladen. Spielinhalte und -namen gehören ihren Rechteinhabern.</p>
+    <h3>Verwendete Software</h3>
+    <ul>
+      <li><b>Lua 5.4</b> – Copyright © 1994–2024 Lua.org, PUC-Rio. MIT-Lizenz.</li>
+      <li><b>wasmoon 1.16.0</b> – Copyright © 2023 Gabriel Francisco. MIT-Lizenz.</li>
+      <li><b>JSZip 3.10.1</b> – Copyright © 2009–2016 Stuart Knightley, David Duponchel, Franz Buchinger, António Afonso. Hier verwendet unter der MIT-Lizenz (wahlweise auch GPLv3).</li>
+    </ul>
+    <h3>MIT-Lizenz</h3>
+    <pre>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
   </div>
 </div>
 
@@ -203,10 +230,12 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 </style>
 <div id="welcome" hidden>
   <div class="wcard">
-    <h1>PopTracker für das iPad</h1>
+    <h1>PopPad</h1>
+    <p style="margin-top:-6px;color:var(--ink)">Tracker für PopTracker-Packs auf dem iPad</p>
     <p>Lade ein PopTracker-Pack als ZIP aus der Dateien-App. Es bleibt danach auf diesem Gerät gespeichert, du musst es nur bei einem Update neu laden.</p>
     <button class="btn pri" id="welcome-file" style="width:100%;min-height:52px;font-size:17px">Pack-ZIP auswählen</button>
     <p id="welcome-err" style="margin-top:14px"></p>
+    <p class="muted" style="font-size:12px">Inoffiziell, nicht verbunden mit PopTracker oder Archipelago. Lizenzen: Lua, wasmoon und JSZip (MIT).</p>
   </div>
 </div>
 <div id="loading"><div><div class="spin"></div><div id="loading-t" class="muted">Starte …</div></div></div>
@@ -2547,7 +2576,7 @@ function makeHosted(idx) {
 }
 
 /* ---------------------------------------------------------------- main render */
-let settings = Object.assign({ hideCleared: false, itemScale: 0, variant: null }, store.get('settings', {}));
+let settings = Object.assign({ hideCleared: false, itemScale: 0, variant: null, hideItems: false }, store.get('settings', {}));
 function saveSettings() { store.set('settings', settings); }
 
 function renderMain() {
@@ -2570,8 +2599,8 @@ function applyItemScale() {
     if (!k) {
       const w = p.scrollWidth || 1;
       const vw = innerWidth;
-      const target = vw > innerHeight ? vw * 0.46 : vw;
-      k = Math.min(1, target / w);
+      const h = p.scrollHeight || 1;
+      k = vw > innerHeight ? Math.min(1, (vw * 0.3) / w) : Math.min(1, vw / w, (innerHeight * 0.34) / h * 1.6);
     }
     p.style.zoom = k;
   });
@@ -2662,7 +2691,7 @@ const AP = {
         if (pkgOk) this.send({ cmd: 'GetDataPackage', games });
         let uuid = store.get('uuid'); if (!uuid) { uuid = 'ptw-' + Math.random().toString(36).slice(2); store.set('uuid', uuid); }
         this.send({ cmd: 'Connect', password: this.cfg.password || '', game: '', name: this.cfg.slot, uuid,
-          version: { major: 0, minor: 6, build: 2, class: 'Version' }, items_handling: 7, tags: ['Tracker', 'PopTracker'], slot_data: true });
+          version: { major: 0, minor: 6, build: 2, class: 'Version' }, items_handling: 7, tags: ['Tracker'], slot_data: true });
         break;
       }
       case 'ConnectionRefused':
@@ -2703,6 +2732,9 @@ function bindUI() {
   $('#pop-close').addEventListener('click', closePopup);
   $('#pop-all').addEventListener('click', () => { L(C.Core_location_clear, popupLoc, false); scheduleRefresh(); });
   $('#pop-undo').addEventListener('click', () => { L(C.Core_location_clear, popupLoc, true); scheduleRefresh(); });
+  const syncItemsBtn = () => { $('#main').classList.toggle('noside', !!settings.hideItems); $('#items-btn').classList.toggle('on', !settings.hideItems); };
+  syncItemsBtn();
+  $('#items-btn').addEventListener('click', () => { settings.hideItems = !settings.hideItems; saveSettings(); syncItemsBtn(); });
   $('#set-btn').addEventListener('click', () => { openSheet('#settings'); settingsOpen = true; renderSettings(); });
   $('#menu-btn').addEventListener('click', () => { openSheet('#menu'); renderMenu(); });
   $('#ap-btn').addEventListener('click', () => {
@@ -2730,6 +2762,7 @@ function bindUI() {
     if (b.dataset.armed) { delete b.dataset.armed; b.textContent = 'Tracker zurücksetzen'; L(C.Core_reset); scheduleRefresh(); closeSheet(); showToast('Tracker zurückgesetzt'); }
     else { b.dataset.armed = 1; b.textContent = 'Wirklich zurücksetzen? Nochmal tippen'; setTimeout(() => { delete b.dataset.armed; b.textContent = 'Tracker zurücksetzen'; }, 3000); }
   });
+  $('#show-lic').addEventListener('click', () => openSheet('#licenses'));
   $('#show-log').addEventListener('click', () => { openSheet('#logs'); logOpen = true; renderLog(); });
   $('#copy-log').addEventListener('click', async () => { try { await navigator.clipboard.writeText(LOG.join('\n')); showToast('Log kopiert'); } catch { showToast('Kopieren nicht erlaubt'); } });
   $('#welcome-file').addEventListener('click', () => $('#file').click());
@@ -2772,8 +2805,8 @@ async function bootPack(buf, variant) {
   pk.variant = (variant && vars.includes(variant)) ? variant : (vars[0] || 'standard');
   pk.variantDir = [...pk.files.values()].some(f => f.startsWith(pk.variant + '/'));
   PACK = pk;
-  document.title = (pk.manifest.name || 'PopTracker') ;
-  $('#title').textContent = pk.manifest.name || 'PopTracker';
+  document.title = (pk.manifest.name || 'PopPad');
+  $('#title').textContent = pk.manifest.name || 'PopPad';
   setLoading('Logik wird gestartet …');
   if (lua) { try { lua.global.close(); } catch {} lua = null; }
   await startEngine();
