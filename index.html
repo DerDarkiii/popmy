@@ -64,20 +64,20 @@ button,input,select{font:inherit;color:inherit}
   .arr{display:flex;flex:none}.arr.h{flex-direction:row;align-items:flex-start}.arr.v{flex-direction:column}
   .arr.fill{flex:1 1 auto}
   .group{display:flex;flex-direction:column}
-  .ghead{font-size:12px;font-weight:650;color:var(--mut);padding:5px 8px;background:rgba(0,0,0,.28);letter-spacing:.02em}
+  .ghead{font-size:max(9.5px,calc(12px * var(--z,1)));font-weight:650;color:var(--mut);white-space:nowrap;padding:calc(5px * var(--z,1)) calc(8px * var(--z,1));background:rgba(0,0,0,.28);letter-spacing:.02em}
   .gbody{display:flex;flex-direction:column}
   .grid{display:flex;flex-direction:column;flex:none;padding:2px}
   .grow{display:flex;flex-wrap:nowrap}
   .single{display:flex;justify-content:center}
   .arr.h>.txt{flex:1 1 0}
-  .txt{font-size:13px;font-weight:650;color:var(--ink);padding:2px 4px;white-space:pre;display:flex;align-items:center;justify-content:center}
+  .txt{font-size:max(8px,calc(13px * var(--z,1)));font-weight:650;color:var(--ink);padding:2px 4px;white-space:pre;display:flex;align-items:center;justify-content:center}
   .missing{color:var(--mut);padding:16px;font-size:13px}
   .it{position:relative;flex:none;display:flex;align-items:center;justify-content:center;border-radius:6px;touch-action:manipulation;cursor:pointer}
   .it img{width:100%;height:100%;object-fit:contain;pointer-events:none;image-rendering:auto;transition:filter .12s,opacity .12s}
   .it.off img{filter:grayscale(1) brightness(.55);opacity:.75}
   .it.empty{cursor:default}
   .it.pressing{transform:scale(.92);transition:transform .2s}
-  .badge{position:absolute;right:1px;bottom:0;min-width:16px;padding:0 4px;border-radius:6px;background:rgba(0,0,0,.78);color:#fff;font-size:12px;font-weight:700;line-height:17px;text-align:center;pointer-events:none;font-variant-numeric:tabular-nums}
+  .badge{position:absolute;right:1px;bottom:0;min-width:calc(16px * var(--z,1));padding:0 calc(4px * var(--z,1));border-radius:6px;background:rgba(0,0,0,.78);color:#fff;font-size:max(9px,calc(12px * var(--z,1)));font-weight:700;line-height:1.35;text-align:center;pointer-events:none;font-variant-numeric:tabular-nums}
   .tabs{display:flex;flex-direction:column;min-height:0}
   .tabs.fill,.fill>.tabs{flex:1 1 auto}
   .tabbar{display:flex;gap:2px;flex:none;overflow-x:auto;scrollbar-width:none;background:rgba(0,0,0,.3);padding:3px 3px 0}
@@ -86,6 +86,7 @@ button,input,select{font:inherit;color:inherit}
   .tab.on{background:var(--panel);color:var(--ink)}
   .tabbody{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;background:var(--panel)}
   .sidepanel .tabbody{flex:none}
+  .sidepanel .txt{padding:calc(2px * var(--z,1)) calc(4px * var(--z,1))}
   /* maps */
   .maps{display:flex;flex:1 1 auto;min-height:0}
   .mapvp{position:relative;flex:1 1 auto;overflow:hidden;touch-action:none;background:#0b0a08;min-height:160px}
@@ -184,7 +185,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <div class="row"><span class="l">Pack-ZIP laden</span><button class="btn" style="flex:none" onclick="document.getElementById('file').click()">Datei wählen</button></div>
     <div class="row"><label class="l" for="variant">Variante</label><select id="variant" style="height:40px;border-radius:9px;background:#16140f;border:1px solid var(--line);padding:0 8px;max-width:60%"></select></div>
     <div class="row"><label class="l" for="hide-cleared">Erledigte Orte ausblenden</label><input type="checkbox" id="hide-cleared"></div>
-    <div class="row"><span class="l">Item-Größe <span class="muted" id="item-scale-v">Auto</span></span><input type="range" id="item-scale" min="0" max="1.2" step="0.05" aria-label="Item-Größe"></div>
+    <div class="row"><span class="l">Item-Größe <span class="muted" id="item-scale-v">Auto</span></span><input type="range" id="item-scale" min="0" max="1.5" step="0.05" aria-label="Item-Größe"></div>
     <div class="row"><span class="l">Lizenzen &amp; Hinweise</span><button class="btn" style="flex:none" id="show-lic">Anzeigen</button></div>
     <div class="row"><span class="l">Log</span><button class="btn" style="flex:none" id="show-log">Anzeigen</button></div>
     <div class="row"><button class="btn" id="reset">Tracker zurücksetzen</button></div>
@@ -2200,7 +2201,7 @@ function itemImage(def, st) {
 function makeItem(code, size) {
   const idx = itemIndexForCode(code);
   const d = el('div', 'it');
-  d.style.width = size[0] + 'px'; d.style.height = size[1] + 'px';
+  d.style.width = `calc(${size[0]}px * var(--z,1))`; d.style.height = `calc(${size[1]}px * var(--z,1))`;
   if (!idx) { d.classList.add('empty'); return d; }
   const img = el('img'); img.draggable = false; img.alt = '';
   const badge = el('span', 'badge');
@@ -2263,9 +2264,9 @@ function nums(v, n, def) {
 }
 function applyCommon(node, d) {
   if (d.background) node.style.background = d.background;
-  if (d.margin != null) { const [l, t, r, b] = nums(d.margin, 4, 0); node.style.margin = `${t}px ${r}px ${b}px ${l}px`; }
-  if (d.max_width) node.style.maxWidth = d.max_width + 'px';
-  if (d.max_height) node.style.maxHeight = d.max_height + 'px';
+  if (d.margin != null) { const [l, t, r, b] = nums(d.margin, 4, 0); node.style.margin = [t, r, b, l].map(v => `calc(${v}px * var(--z,1))`).join(' '); }
+  if (d.max_width) node.style.maxWidth = `calc(${d.max_width}px * var(--z,1))`;
+  if (d.max_height) node.style.maxHeight = `calc(${d.max_height}px * var(--z,1))`;
 }
 const H_ALIGN = { left: 'flex-start', center: 'center', right: 'flex-end', stretch: 'stretch' };
 
@@ -2317,10 +2318,10 @@ function render(d, path, ctx) {
       const [mx, my] = nums(d.item_margin ?? 1, 2, 1);
       for (const row of d.rows || []) {
         const r = el('div', 'grow');
-        r.style.gap = `${my}px ${mx}px`;
+        r.style.gap = `calc(${my}px * var(--z,1)) calc(${mx}px * var(--z,1))`;
         r.style.justifyContent = H_ALIGN[d.h_alignment] || 'flex-start';
         for (const code of row) r.append(makeItem(code, size));
-        r.style.marginBottom = my + 'px';
+        r.style.marginBottom = `calc(${my}px * var(--z,1))`;
         n.append(r);
       }
       if (d.h_alignment) n.style.alignSelf = H_ALIGN[d.h_alignment];
@@ -2360,6 +2361,7 @@ function renderDock(kids, path, ctx0) {
     node.classList.add('docked');
     if (c.dock === 'right' || c.dock === 'bottom') box.append(rest, node); else box.append(node, rest);
     rest.classList.add('fill');
+    if ((c.dock === 'top' || c.dock === 'bottom') && top) node.classList.add('barpanel');
     if ((c.dock === 'left' || c.dock === 'right') && top) { node.classList.add('sidepanel'); box.classList.add('rootbox'); }
     return box;
   };
@@ -2579,7 +2581,7 @@ function makeHosted(idx) {
 }
 
 /* ---------------------------------------------------------------- main render */
-let settings = Object.assign({ hideCleared: false, itemScale: 0, variant: null, hideItems: false }, store.get('settings', {}));
+let settings = Object.assign({ hideCleared: false, itemScale2: 0, variant: null, hideItems: false }, store.get('settings', {}));
 function saveSettings() { store.set('settings', settings); }
 
 function renderMain() {
@@ -2595,18 +2597,17 @@ function renderMain() {
   if (settingsOpen) renderSettings();
 }
 function applyItemScale() {
-  const panels = document.querySelectorAll('.sidepanel');
-  panels.forEach(p => {
-    p.style.zoom = '';
-    let k = settings.itemScale;
-    if (!k) {
-      const w = p.scrollWidth || 1;
-      const vw = innerWidth;
-      const h = p.scrollHeight || 1;
-      k = vw > innerHeight ? Math.min(1, (vw * 0.3) / w) : Math.min(1, vw / w, (innerHeight * 0.34) / h * 1.6);
-    }
-    p.style.zoom = k;
-  });
+  const land = innerWidth > innerHeight;
+  const fit = (p, auto) => {
+    p.style.setProperty('--z', 1);
+    const k = settings.itemScale2 || auto(p.scrollWidth || 1, p.scrollHeight || 1);
+    p.style.setProperty('--z', k);
+  };
+  const clamp = k => Math.max(0.6, Math.min(1, k));
+  document.querySelectorAll('.sidepanel').forEach(p => fit(p, (w, h) => land
+    ? clamp(innerWidth * 0.12 / w)
+    : Math.min(1, innerWidth / w, (innerHeight * 0.34) / h * 1.6)));
+  document.querySelectorAll('.barpanel').forEach(p => fit(p, (w, h) => clamp(Math.min(innerHeight * 0.19 / h, innerWidth / w))));
 }
 addEventListener('resize', () => { clearTimeout(applyItemScale.t); applyItemScale.t = setTimeout(applyItemScale, 150); });
 
@@ -2759,7 +2760,7 @@ function bindUI() {
     await loadPackFromBuffer(await f.arrayBuffer(), true);
   });
   $('#hide-cleared').addEventListener('change', e => { settings.hideCleared = e.target.checked; saveSettings(); scheduleRefresh(); });
-  $('#item-scale').addEventListener('input', e => { settings.itemScale = +e.target.value; saveSettings(); $('#item-scale-v').textContent = settings.itemScale ? Math.round(settings.itemScale * 100) + ' %' : 'Auto'; applyItemScale(); });
+  $('#item-scale').addEventListener('input', e => { settings.itemScale2 = +e.target.value; saveSettings(); $('#item-scale-v').textContent = settings.itemScale2 ? Math.round(settings.itemScale2 * 100) + ' %' : 'Auto'; applyItemScale(); });
   $('#reset').addEventListener('click', () => {
     const b = $('#reset');
     if (b.dataset.armed) { delete b.dataset.armed; b.textContent = 'Tracker zurücksetzen'; L(C.Core_reset); scheduleRefresh(); closeSheet(); showToast('Tracker zurückgesetzt'); }
@@ -2772,8 +2773,8 @@ function bindUI() {
 }
 function renderMenu() {
   $('#hide-cleared').checked = !!settings.hideCleared;
-  $('#item-scale').value = settings.itemScale || 0;
-  $('#item-scale-v').textContent = settings.itemScale ? Math.round(settings.itemScale * 100) + ' %' : 'Auto';
+  $('#item-scale').value = settings.itemScale2 || 0;
+  $('#item-scale-v').textContent = settings.itemScale2 ? Math.round(settings.itemScale2 * 100) + ' %' : 'Auto';
   const sel = $('#variant');
   sel.textContent = '';
   const vars = PACK && PACK.manifest.variants || {};
